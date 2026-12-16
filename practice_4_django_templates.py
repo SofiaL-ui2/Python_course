@@ -50,7 +50,7 @@ def get_json(url, retry=True):
         raise ValueError(message) from error
 
 
-# Практика 4, задача 1 (слайд 39). Поиск покемона.
+# Практика 4, задача 1. Поиск покемона.
 @dataclass
 class Pokemon:
     """Хранить данные для карточки и тренировочного боя."""
