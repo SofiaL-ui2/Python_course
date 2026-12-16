@@ -1,0 +1,73 @@
+"""Добавление изображений к постам и таблицы комментариев."""
+
+# Создано Django 5.1.1. Дата: 2026-12-09 09:25
+
+import django.db.models.deletion
+from django.conf import settings
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+    """Добавить файл изображения и комментарии к записям."""
+
+    dependencies = [
+        ('blog', '0001_initial'),
+        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+    ]
+
+    operations = [
+        migrations.AddField(
+            model_name='post',
+            name='image',
+            field=models.ImageField(
+                blank=True,
+                upload_to='posts/',
+                verbose_name='Изображение',
+            ),
+        ),
+        migrations.CreateModel(
+            name='Comment',
+            fields=[
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
+                ('text', models.TextField(verbose_name='Текст')),
+                (
+                    'created_at',
+                    models.DateTimeField(
+                        auto_now_add=True,
+                        verbose_name='Добавлено',
+                    ),
+                ),
+                (
+                    'author',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='comments',
+                        to=settings.AUTH_USER_MODEL,
+                        verbose_name='Автор',
+                    ),
+                ),
+                (
+                    'post',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='comments',
+                        to='blog.post',
+                        verbose_name='Публикация',
+                    ),
+                ),
+            ],
+            options={
+                'verbose_name': 'комментарий',
+                'verbose_name_plural': 'Комментарии',
+                'ordering': ('created_at', 'pk'),
+            },
+        ),
+    ]

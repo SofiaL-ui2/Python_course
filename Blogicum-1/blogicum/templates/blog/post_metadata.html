@@ -1,0 +1,5 @@
+<ul>
+  {% if post.location %}<li>Место: {{ post.location }}</li>{% endif %}
+  <li>Дата: {{ post.date }}</li>
+  <li>Категория: <a href="{% url 'blog:category_posts' post.category %}">{{ post.category }}</a></li>
+</ul>

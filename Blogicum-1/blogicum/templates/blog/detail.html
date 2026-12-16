@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post.location %}{{ post.location }}. {% endif %}{{ post.date }}{% endblock %}
+
+{% block content %}
+<article>
+  <h1>{% if post.location %}{{ post.location }}. {% endif %}{{ post.date }}</h1>
+  {% include "blog/post_metadata.html" %}
+  {{ post.text|linebreaks }}
+</article>
+{% endblock %}
