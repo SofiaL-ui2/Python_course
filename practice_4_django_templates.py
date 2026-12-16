@@ -1,17 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Лекция 4. Шаблоны Django и работа с открытыми API.
-
-Установка и запуск из папки с файлом (Python 3.12)
-    python -m pip install "Django>=5.1,<6"
-    python practice_4_django_templates.py
-    python -m doctest -v practice_4_django_templates.py
-
-Выберите 1 для поиска покемона, 2 для сайта или 3 для команды.
-Для сайта откройте http://127.0.0.1:8010/ в браузере.
-Карточка книги находится по адресу /book/. Остановка сервера — Ctrl+C.
-Для загрузки сведений и фотографий нужен интернет.
-"""
-
 import json
 import re
 from dataclasses import dataclass
