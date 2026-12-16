@@ -93,7 +93,7 @@ class Ebook(Book):
         return f"{super().info()}, {self.format}"
 
 
-# Практика 3, задача 1 (слайд 33). Сотрудники.
+# Практика 3, задача 1. Сотрудники.
 @dataclass
 class Employee:
     """Сотрудник получает фиксированный оклад.
