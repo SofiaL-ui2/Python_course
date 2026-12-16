@@ -1,16 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Лекция 3. Объектно-ориентированное программирование в Python.
-
-Запуск примеров из папки с файлом
-    python practice_3_object_oriented_programming_in_python.py
-
-Проверка примеров из документации
-    python -m doctest -v practice_3_object_oriented_programming_in_python.py
-
-Задачи 1–4 развивают один класс книги. У практик своя нумерация.
-Денежные суммы в примерах заданы в рублях.
-"""
-
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import date
